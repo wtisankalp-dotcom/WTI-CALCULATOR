@@ -3,49 +3,49 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F4E79">
+<meta name="theme-color" content="#FFEBE2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="WTI Calc">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>WELD TECH INDIA - Weight Calculator</title>
 <style>
-:root{--navy:#1F4E79;--navy2:#173B5C;--tint:#EAF0F6;--cu:#B0622C;--cu2:#C98B5E;--cu3:#E8B088;--bg:#F4F6F9;--card:#fff;--ink:#17212b;--mut:#5f6b78;--line:#d8e0e9}
+:root{--navy:#8F3E1E;--navy2:#6E2E15;--tint:#FBE3D6;--cu:#8F3E1E;--cu2:#C98B5E;--cu3:#F2C9AE;--bg:#FFEBE2;--card:#FFF7F2;--ink:#412114;--mut:#7A5546;--line:#E6CBBC}
 *{box-sizing:border-box}
-html{background:var(--navy)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;border-bottom:4px solid var(--cu2);text-align:center}
-header h1{margin:0;font-size:21px;letter-spacing:.14em;font-weight:700}
-header p{margin:4px 0 0;font-size:12.5px;color:var(--cu3)}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--bg);color:var(--navy);padding:calc(16px + env(safe-area-inset-top,0px)) 16px 14px;border-bottom:1px solid var(--line);text-align:center}
+header h1{margin:0;font-size:24px;letter-spacing:.04em;font-weight:700;color:var(--navy)}
+header p{margin:4px 0 0;font-size:13px;color:var(--mut)}
 main{max-width:520px;margin:0 auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom,0px))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
 .card h2{margin:0 0 10px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--cu);font-weight:700}
 label{display:block;font-size:12px;color:var(--mut);margin:0 0 4px;font-weight:600}
-select,input{width:100%;font:inherit;font-size:17px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+select,input{width:100%;font:inherit;font-size:17px;padding:11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);min-height:46px}
 select:focus,input:focus,button:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
 .row{display:flex;gap:10px;margin-bottom:12px}.row>div{flex:1;min-width:0}.row:last-child{margin-bottom:0}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.seg button{padding:11px 4px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.seg button{padding:11px 4px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:6px;font:inherit;font-size:14px;cursor:pointer}
 .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
 .res{padding:0;overflow:hidden}
-.res .top{background:var(--navy);color:#fff;text-align:center;padding:16px 14px 14px;border-bottom:3px solid var(--cu)}
+.res .top{background:var(--navy);color:#fff;text-align:center;padding:16px 14px 14px;border-bottom:3px solid var(--cu2)}
 .res .top span{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--cu3)}
 .big{font-size:40px;font-weight:700;margin:2px 0 0;line-height:1.1}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
-.grid div{background:var(--tint);border-radius:10px;padding:10px}
+.grid div{background:var(--tint);border-radius:6px;padding:10px}
 .grid span{display:block;font-size:12px;color:var(--mut)}
 .grid b{display:block;font-size:18px;color:var(--navy)}
 .acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px 12px}
-.acts button{padding:12px 4px;border-radius:10px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.acts button{padding:12px 4px;border-radius:6px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .acts button.p{background:var(--cu);border-color:var(--cu);color:#fff}
 .hint{font-size:12px;color:var(--mut);margin-top:8px}
 .diag{display:flex;justify-content:center;margin:0 0 12px;background:var(--tint);border-radius:10px;padding:8px}
 .diag svg{width:100%;max-width:280px;height:auto;display:block}
-.diag .s{fill:#fff;stroke:#1F4E79;stroke-width:2}
-.diag .d{stroke:#B0622C;stroke-width:1.5;fill:none}
-.diag text{font:600 12px system-ui,sans-serif;fill:#B0622C}
+.diag .s{fill:#fff;stroke:#8F3E1E;stroke-width:2}
+.diag .d{stroke:#C98B5E;stroke-width:1.5;fill:none}
+.diag text{font:600 12px 'Helvetica Neue',Arial,sans-serif;fill:#8F3E1E}
 .hist{list-style:none;margin:0;padding:0}
 .hist li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .hist li:last-child{border-bottom:0}
