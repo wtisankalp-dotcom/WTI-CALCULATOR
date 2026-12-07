@@ -55,6 +55,12 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--navy);outl
 .hist button{border:0;background:transparent;color:var(--mut);font-size:20px;padding:6px 10px;cursor:pointer}
 .clr{margin-top:8px;background:none;border:0;color:var(--cu);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 0}
 .note{font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
+body.client #pricerow,body.client #costcell,body.client #histcard,body.client #b-save{display:none!important}
+body.client .acts{grid-template-columns:1fr 1fr}
+body.client .grid div:nth-child(3){grid-column:1/-1}
+.contact p{margin:0 0 8px;font-size:14px;color:var(--ink)}
+.contact a{color:var(--navy);font-weight:600;text-decoration:none}
+.contact .ln{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy2);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -89,7 +95,7 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--navy);outl
     <div><label for="qty">Quantity</label><input id="qty" type="number" inputmode="numeric" value="1" min="1"></div>
     <div><label for="du">Size unit</label><select id="du"><option value="1">mm</option><option value="25.4">in</option></select></div>
   </div>
-  <div class="row">
+  <div class="row" id="pricerow">
     <div><label for="price">Price / kg (₹)</label><input id="price" type="number" inputmode="decimal" step="any"></div>
     <div><label for="gst">GST</label><select id="gst"><option value="0">None</option><option value="18">18%</option></select></div>
   </div>
@@ -101,7 +107,7 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--navy);outl
     <div><span>Per piece</span><b id="per">-</b></div>
     <div><span id="pml">Per metre</span><b id="pm">-</b></div>
     <div><span>Total (lb)</span><b id="lb">-</b></div>
-    <div><span id="cl">Total cost</span><b id="cost">-</b></div>
+    <div id="costcell"><span id="cl">Total cost</span><b id="cost">-</b></div>
   </div>
   <div class="acts">
     <button type="button" id="b-save" class="p">Save</button>
@@ -116,6 +122,11 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--navy);outl
   <button type="button" class="clr" id="b-clear">Clear all</button>
 </div>
 
+<div class="card contact" id="contact" style="display:none">
+  <h2>Weld Tech India</h2>
+  <p>Copper alloy welding components since 1997: CrZrCu, beryllium copper, tungsten copper and aluminium bronze. Rods, blocks, plates, wheels and custom parts as per drawing.</p>
+  <div class="ln"><a href="tel:+919820231547">9820231547</a><a href="mailto:wtisunilgupta@gmail.com">wtisunilgupta@gmail.com</a><a href="https://weldtechindia.org" target="_blank" rel="noopener">weldtechindia.org</a></div>
+</div>
 <div class="note">Theoretical weight from nominal density. Actual stock varies with tolerance.</div>
 </main>
 <div class="toast" id="toast" role="status"></div>
@@ -131,6 +142,9 @@ var ALLOYS=[
  ["Custom",0]
 ];
 var P=Math.PI;
+var CLIENT=/[?&]client(=1|=true|&|$)/.test(location.search);
+var WA="919820231547";
+if(CLIENT)document.body.className="client";
 var SHAPES={
  round:{n:"Round bar",f:[["d","Diameter"]],a:function(v){return P/4*v.d*v.d}},
  square:{n:"Square bar",f:[["a","Side"]],a:function(v){return v.a*v.a}},
@@ -160,8 +174,8 @@ function f3(x){return x.toLocaleString("en-IN",{minimumFractionDigits:3,maximumF
 function fmt(x,u){return x?f3(x)+(u||""):"-"}
 function money(x){return "₹ "+Math.round(x).toLocaleString("en-IN")}
 function toast(t){var e=$("toast");e.textContent=t;e.className="toast on";clearTimeout(toast.h);toast.h=setTimeout(function(){e.className="toast"},1800)}
-function load(){try{var s=localStorage.getItem("wti_calc2");if(s){var o=JSON.parse(s);if(o&&SHAPES[o.shape]){S=o;if(!S.hist)S.hist=[];if(!S.vals)S.vals={}}}}catch(e){}}
-function save(){try{localStorage.setItem("wti_calc2",JSON.stringify(S))}catch(e){}}
+function load(){try{var s=localStorage.getItem(CLIENT?"wti_calc2c":"wti_calc2");if(s){var o=JSON.parse(s);if(o&&SHAPES[o.shape]){S=o;if(!S.hist)S.hist=[];if(!S.vals)S.vals={}}}}catch(e){}}
+function save(){try{localStorage.setItem(CLIENT?"wti_calc2c":"wti_calc2",JSON.stringify(S))}catch(e){}}
 function buildAlloys(){var h="";ALLOYS.forEach(function(a,i){h+='<option value="'+i+'">'+a[0]+'</option>'});$("alloy").innerHTML=h;$("alloy").value=S.alloy}
 function buildShapes(){var h=$("shapes");h.innerHTML="";Object.keys(SHAPES).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=SHAPES[k].n;b.className=k===S.shape?"on":"";b.onclick=function(){S.shape=k;buildShapes();buildDims();calc()};h.appendChild(b)})}
 function buildDims(){var d=$("dims");d.innerHTML="";var sh=SHAPES[S.shape];$("diag").innerHTML=DIAG[S.shape]||"";sh.f.forEach(function(f){var w=document.createElement("div");w.innerHTML='<label>'+f[1]+'</label><input type="number" inputmode="decimal" step="any">';var i=w.querySelector("input");i.value=S.vals[f[0]]||"";i.oninput=function(){S.vals[f[0]]=i.value;calc()};d.appendChild(w)});$("lenrow").style.display=sh.nolen?"none":"flex"}
@@ -171,7 +185,7 @@ function compute(){
  var dens=num($("den").value),q=Math.max(1,Math.round(num($("qty").value))||1),L=num($("len").value)*lu;
  var vol,pm=0;
  if(sh.vol)vol=sh.vol(v,L);else{var a=sh.a(v);vol=a*L;pm=a*1000*dens/1e6}
- var per=vol*dens/1e6,tot=per*q,p=num($("price").value),g=num($("gst").value);
+ var per=vol*dens/1e6,tot=per*q,p=CLIENT?0:num($("price").value),g=CLIENT?0:num($("gst").value);
  var base=p&&tot?tot*p:0,cost=base*(1+g/100);
  return {sh:sh,q:q,per:per,tot:tot,pm:pm,cost:cost,base:base,g:g,p:p,dens:dens,L:L,v:v,du:du}
 }
@@ -228,7 +242,8 @@ $("alloy").onchange=function(){var d=ALLOYS[num(this.value)][1];if(d)$("den").va
 ["den","len","lu","du","qty","price","gst"].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});
 $("b-save").onclick=saveCalc;
 $("b-copy").onclick=function(){if(!compute().tot){toast("Enter a size first");return}copyTxt(summary()).then(function(){toast("Copied")},function(){toast("Copy not available")})};
-$("b-wa").onclick=function(){if(!compute().tot){toast("Enter a size first");return}window.open("https://wa.me/?text="+encodeURIComponent(summary()),"_blank")};
+$("b-wa").onclick=function(){if(!compute().tot){toast("Enter a size first");return}window.open(CLIENT?"https://wa.me/"+WA+"?text="+encodeURIComponent("Hello Weld Tech India, I would like a quote for:\n"+summary()):"https://wa.me/?text="+encodeURIComponent(summary()),"_blank")};
+if(CLIENT){$("b-wa").textContent="Request a quote";$("b-wa").className="p";$("contact").style.display="block";document.title="Weight Calculator - Weld Tech India"}
 $("b-clear").onclick=function(){S.hist=[];save();renderHist()};
 buildShapes();buildDims();calc();renderHist();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
