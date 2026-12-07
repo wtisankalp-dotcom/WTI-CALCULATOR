@@ -143,6 +143,7 @@ var ALLOYS=[
 ];
 var P=Math.PI;
 var CLIENT=/[?&]client(=1|=true|&|$)/.test(location.search);
+try{if(CLIENT&&window.self!==window.top){var h=document.querySelector('header');if(h)h.style.display='none';}}catch(e){}
 var WA="919820231547";
 if(CLIENT)document.body.className="client";
 var SHAPES={
