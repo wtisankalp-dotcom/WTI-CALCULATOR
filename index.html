@@ -244,7 +244,7 @@ $("alloy").onchange=function(){var d=ALLOYS[num(this.value)][1];if(d)$("den").va
 $("b-save").onclick=saveCalc;
 $("b-copy").onclick=function(){if(!compute().tot){toast("Enter a size first");return}copyTxt(summary()).then(function(){toast("Copied")},function(){toast("Copy not available")})};
 $("b-wa").onclick=function(){if(!compute().tot){toast("Enter a size first");return}window.open(CLIENT?"https://wa.me/"+WA+"?text="+encodeURIComponent("Hello Weld Tech India, I would like a quote for:\n"+summary()):"https://wa.me/?text="+encodeURIComponent(summary()),"_blank")};
-if(CLIENT){$("b-wa").textContent="Request a quote";$("b-wa").className="p";$("contact").style.display="block";document.title="Weight Calculator - Weld Tech India"}
+if(CLIENT){$("b-wa").textContent="Request a quote";$("b-wa").className="p";$("contact").style.display="block";document.title="Weight Calculator - Weld Tech India";try{if(window.self!==window.top)$("contact").style.display="none"}catch(e){}}
 $("b-clear").onclick=function(){S.hist=[];save();renderHist()};
 buildShapes();buildDims();calc();renderHist();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
