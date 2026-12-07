@@ -41,6 +41,11 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--navy);outl
 .acts button{padding:12px 4px;border-radius:10px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .acts button.p{background:var(--cu);border-color:var(--cu);color:#fff}
 .hint{font-size:12px;color:var(--mut);margin-top:8px}
+.diag{display:flex;justify-content:center;margin:0 0 12px;background:var(--tint);border-radius:10px;padding:8px}
+.diag svg{width:100%;max-width:280px;height:auto;display:block}
+.diag .s{fill:#fff;stroke:#1F4E79;stroke-width:2}
+.diag .d{stroke:#B0622C;stroke-width:1.5;fill:none}
+.diag text{font:600 12px system-ui,sans-serif;fill:#B0622C}
 .hist{list-style:none;margin:0;padding:0}
 .hist li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .hist li:last-child{border-bottom:0}
@@ -74,6 +79,8 @@ select:focus,input:focus,button:focus-visible{outline:2px solid var(--navy);outl
 
 <div class="card">
   <h2>Size</h2>
+  <div class="diag" id="diag" aria-hidden="true"></div>
+  <div class="row" id="stdrow"><div><label for="std">Common sizes</label><select id="std"></select></div></div>
   <div class="row" id="dims"></div>
   <div class="row" id="lenrow">
     <div><label for="len">Length</label><input id="len" type="number" inputmode="decimal" step="any"></div>
@@ -134,6 +141,25 @@ var SHAPES={
  taper:{n:"Taper / cone",f:[["d1","Big dia."],["d2","Small dia."]],vol:function(v,L){return P/12*L*(v.d1*v.d1+v.d1*v.d2+v.d2*v.d2)}},
  disc:{n:"Disc / wheel",f:[["od","Outer dia."],["id","Bore dia."],["t","Thickness"]],nolen:true,vol:function(v){var b=Math.min(v.id,v.od);return P/4*(v.od*v.od-b*b)*v.t}}
 };
+function dH(x1,x2,y,t){return '<path class="d" d="M'+x1+' '+y+'H'+x2+'M'+x1+' '+(y-5)+'V'+(y+5)+'M'+x2+' '+(y-5)+'V'+(y+5)+'"/><text x="'+((x1+x2)/2)+'" y="'+(y+15)+'" text-anchor="middle">'+t+'</text>'}
+function dV(x,y1,y2,t,side){var a=side==="l"?"end":"start",tx=side==="l"?x-7:x+7;return '<path class="d" d="M'+x+' '+y1+'V'+y2+'M'+(x-5)+' '+y1+'H'+(x+5)+'M'+(x-5)+' '+y2+'H'+(x+5)+'"/><text x="'+tx+'" y="'+((y1+y2)/2+4)+'" text-anchor="'+a+'">'+t+'</text>'}
+function bar(x1,x2){return '<rect class="s" x="'+x1+'" y="52" width="'+(x2-x1)+'" height="26"/>'+dH(x1,x2,100,"Length")}
+function svg(b){return '<svg viewBox="0 0 260 140" role="img">'+b+'</svg>'}
+var DIAG={
+ round:svg('<circle class="s" cx="55" cy="60" r="34"/>'+dH(21,89,100,"Dia.")+bar(130,245)),
+ square:svg('<rect class="s" x="21" y="26" width="68" height="68"/>'+dH(21,89,108,"Side")+bar(130,245)),
+ hex:svg('<polygon class="s" points="55,24 84.4,41 84.4,75 55,92 25.6,75 25.6,41"/>'+dH(26,84,108,"Across flats")+bar(130,245)),
+ flat:svg('<rect class="s" x="12" y="38" width="80" height="44"/>'+dH(12,92,100,"Width")+dV(102,38,82,"Thk","r")+bar(160,250)),
+ pipe:svg('<circle class="s" cx="55" cy="60" r="34"/><circle class="s" cx="55" cy="60" r="22"/>'+dH(21,89,100,"Outer dia.")+'<path class="d" d="M55 26V38"/><text x="62" y="36">Wall</text>'+bar(130,245)),
+ taper:svg('<polygon class="s" points="50,24 210,44 210,76 50,96"/>'+dV(40,24,96,"D1","l")+dV(220,44,76,"D2","r")+dH(50,210,112,"Length")),
+ disc:svg('<circle class="s" cx="75" cy="58" r="44"/><circle class="s" cx="75" cy="58" r="11"/>'+dH(31,119,112,"Outer dia.")+'<path class="d" d="M75 58L142 28"/><text x="146" y="30">Bore dia.</text><rect class="s" x="205" y="14" width="22" height="88"/>'+dH(205,227,112,"Thk"))
+};
+var STD={
+ round:[6,8,10,12,14,16,18,20,22,25,28,30,32,36,40,45,50,60,70,80,100].map(function(d){return {t:"Ø "+d+" mm",v:{d:d}}}),
+ square:[10,12,16,20,25,30,40,50].map(function(a){return {t:a+" x "+a+" mm",v:{a:a}}}),
+ hex:[10,13,17,19,22,24,27,30,36].map(function(a){return {t:a+" mm across flats",v:{a:a}}}),
+ flat:[[20,5],[25,5],[25,10],[30,10],[40,10],[45,25],[50,10],[50,15],[60,15],[60,20],[75,25],[100,10]].map(function(x){return {t:x[0]+" x "+x[1]+" mm",v:{w:x[0],t:x[1]}}})
+};
 var S={shape:"round",vals:{},alloy:0,hist:[]};
 var $=function(i){return document.getElementById(i)};
 function num(x){var n=parseFloat(x);return isNaN(n)?0:n}
@@ -144,8 +170,15 @@ function toast(t){var e=$("toast");e.textContent=t;e.className="toast on";clearT
 function load(){try{var s=localStorage.getItem("wti_calc2");if(s){var o=JSON.parse(s);if(o&&SHAPES[o.shape]){S=o;if(!S.hist)S.hist=[];if(!S.vals)S.vals={}}}}catch(e){}}
 function save(){try{localStorage.setItem("wti_calc2",JSON.stringify(S))}catch(e){}}
 function buildAlloys(){var h="";ALLOYS.forEach(function(a,i){h+='<option value="'+i+'">'+a[0]+'</option>'});$("alloy").innerHTML=h;$("alloy").value=S.alloy}
-function buildShapes(){var h=$("shapes");h.innerHTML="";Object.keys(SHAPES).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=SHAPES[k].n;b.className=k===S.shape?"on":"";b.onclick=function(){S.shape=k;buildShapes();buildDims();calc()};h.appendChild(b)})}
-function buildDims(){var d=$("dims");d.innerHTML="";var sh=SHAPES[S.shape];sh.f.forEach(function(f){var w=document.createElement("div");w.innerHTML='<label>'+f[1]+'</label><input type="number" inputmode="decimal" step="any">';var i=w.querySelector("input");i.value=S.vals[f[0]]||"";i.oninput=function(){S.vals[f[0]]=i.value;calc()};d.appendChild(w)});$("lenrow").style.display=sh.nolen?"none":"flex"}
+function buildShapes(){var h=$("shapes");h.innerHTML="";Object.keys(SHAPES).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=SHAPES[k].n;b.className=k===S.shape?"on":"";b.onclick=function(){S.shape=k;buildShapes();buildStd();buildDims();calc()};h.appendChild(b)})}
+function buildStd(){
+ var list=STD[S.shape],row=$("stdrow");
+ if(!list){row.style.display="none";return}
+ row.style.display="flex";
+ var h='<option value="">Custom size</option>';list.forEach(function(o,i){h+='<option value="'+i+'">'+o.t+'</option>'});
+ $("std").innerHTML=h;$("std").value=""
+}
+function buildDims(){var d=$("dims");d.innerHTML="";var sh=SHAPES[S.shape];$("diag").innerHTML=DIAG[S.shape]||"";sh.f.forEach(function(f){var w=document.createElement("div");w.innerHTML='<label>'+f[1]+'</label><input type="number" inputmode="decimal" step="any">';var i=w.querySelector("input");i.value=S.vals[f[0]]||"";i.oninput=function(){S.vals[f[0]]=i.value;$("std").value="";calc()};d.appendChild(w)});$("lenrow").style.display=sh.nolen?"none":"flex"}
 function compute(){
  var sh=SHAPES[S.shape],du=num($("du").value),lu=num($("lu").value),v={};
  sh.f.forEach(function(f){v[f[0]]=num(S.vals[f[0]])*du});
@@ -190,7 +223,7 @@ function renderHist(){
   x.onclick=function(){S.hist.splice(i,1);save();renderHist()};
   li.appendChild(t);li.appendChild(x);ul.appendChild(li)})
 }
-function restore(h){var o=h.st;S.shape=o.shape;S.vals=JSON.parse(JSON.stringify(o.vals));["len","lu","du","qty","price","den","gst","alloy"].forEach(function(k){$(k).value=o[k]});buildShapes();buildDims();calc();window.scrollTo(0,0);toast("Loaded")}
+function restore(h){var o=h.st;S.shape=o.shape;S.vals=JSON.parse(JSON.stringify(o.vals));["len","lu","du","qty","price","den","gst","alloy"].forEach(function(k){$(k).value=o[k]});buildShapes();buildStd();buildDims();calc();window.scrollTo(0,0);toast("Loaded")}
 function saveCalc(){
  var c=compute();if(!c.tot){toast("Enter a size first");return}
  var st={shape:S.shape,vals:JSON.parse(JSON.stringify(S.vals))};["len","lu","du","qty","price","den","gst","alloy"].forEach(function(k){st[k]=$(k).value});
@@ -211,7 +244,8 @@ $("b-save").onclick=saveCalc;
 $("b-copy").onclick=function(){if(!compute().tot){toast("Enter a size first");return}copyTxt(summary()).then(function(){toast("Copied")},function(){toast("Copy not available")})};
 $("b-wa").onclick=function(){if(!compute().tot){toast("Enter a size first");return}window.open("https://wa.me/?text="+encodeURIComponent(summary()),"_blank")};
 $("b-clear").onclick=function(){S.hist=[];save();renderHist()};
-buildShapes();buildDims();calc();renderHist();
+buildShapes();buildStd();buildDims();calc();renderHist();
+$("std").onchange=function(){var o=(STD[S.shape]||[])[this.value];if(!o)return;var keep=this.value;S.vals={};for(var k in o.v)S.vals[k]=String(o.v[k]);$("du").value="1";buildDims();$("std").value=keep;calc()};
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
