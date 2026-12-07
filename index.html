@@ -3,111 +3,215 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#1F4E79">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="WTI Calc">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>WELD TECH INDIA</title>
+<title>WELD TECH INDIA - Weight Calculator</title>
 <style>
-:root{--bg:#000;--card:#111;--ink:#f4f1ec;--mut:#8f887d;--line:#2a2824;--acc:#e08a3c;--accink:#120a02;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--navy:#1F4E79;--navy2:#173B5C;--tint:#EAF0F6;--cu:#B0622C;--cu2:#C98B5E;--cu3:#E8B088;--bg:#F4F6F9;--card:#fff;--ink:#17212b;--mut:#5f6b78;--line:#d8e0e9}
 *{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px);background:#000}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:480px;margin:0 auto;padding:16px}
-header{text-align:center;padding:10px 0 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
-h1{font-size:24px;letter-spacing:.14em;margin:0;color:var(--acc)}
-header p{margin:4px 0 0;color:var(--mut);font-size:13px}
+html{background:var(--navy)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 14px;border-bottom:4px solid var(--cu2);text-align:center}
+header h1{margin:0;font-size:21px;letter-spacing:.14em;font-weight:700}
+header p{margin:4px 0 0;font-size:12.5px;color:var(--cu3)}
+main{max-width:520px;margin:0 auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom,0px))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-label{display:block;font-size:12px;color:var(--mut);margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
-select,input{width:100%;font:inherit;font-size:17px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#000;color:var(--ink)}
-.row{display:flex;gap:10px;margin-bottom:12px}.row>div{flex:1;min-width:0}
-.row:last-child{margin-bottom:0}
-.seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{flex:1 1 30%;padding:10px 4px;border:1px solid var(--line);background:#000;color:var(--ink);border-radius:10px;font:inherit;font-size:14px}
-.seg button.on{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
-.res{text-align:center}
-.big{font-size:38px;font-weight:700;color:var(--acc);margin:2px 0}
-.sub{color:var(--mut);font-size:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;text-align:left}
-.grid div{background:#000;border:1px solid var(--line);border-radius:10px;padding:10px}
-.grid b{display:block;font-size:18px}
-.note{font-size:12px;color:var(--mut);text-align:center;margin-top:6px}
+.card h2{margin:0 0 10px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--cu);font-weight:700}
+label{display:block;font-size:12px;color:var(--mut);margin:0 0 4px;font-weight:600}
+select,input{width:100%;font:inherit;font-size:17px;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);min-height:46px}
+select:focus,input:focus,button:focus-visible{outline:2px solid var(--navy);outline-offset:1px}
+.row{display:flex;gap:10px;margin-bottom:12px}.row>div{flex:1;min-width:0}.row:last-child{margin-bottom:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg button{padding:11px 4px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+.res{padding:0;overflow:hidden}
+.res .top{background:var(--navy);color:#fff;text-align:center;padding:16px 14px 14px;border-bottom:3px solid var(--cu)}
+.res .top span{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--cu3)}
+.big{font-size:40px;font-weight:700;margin:2px 0 0;line-height:1.1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.grid div{background:var(--tint);border-radius:10px;padding:10px}
+.grid span{display:block;font-size:12px;color:var(--mut)}
+.grid b{display:block;font-size:18px;color:var(--navy)}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:0 12px 12px}
+.acts button{padding:12px 4px;border-radius:10px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.acts button.p{background:var(--cu);border-color:var(--cu);color:#fff}
+.hint{font-size:12px;color:var(--mut);margin-top:8px}
+.hist{list-style:none;margin:0;padding:0}
+.hist li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist li:last-child{border-bottom:0}
+.hist .t{flex:1;min-width:0;cursor:pointer}
+.hist .t b{display:block;font-size:15px;color:var(--navy)}
+.hist .t small{color:var(--mut);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist button{border:0;background:transparent;color:var(--mut);font-size:20px;padding:6px 10px;cursor:pointer}
+.clr{margin-top:8px;background:none;border:0;color:var(--cu);font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:6px 0}
+.note{font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--navy2);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<header><h1>WELD TECH INDIA</h1><p>Copper alloy weight calculator</p></header>
 <main>
-<header><h1>WELD TECH INDIA</h1><p>Chromium Zirconium Copper (CuCrZr) weight calculator</p></header>
 
 <div class="card">
-  <label>Shape</label>
+  <h2>Alloy</h2>
+  <div class="row">
+    <div><label for="alloy">Material</label><select id="alloy"></select></div>
+    <div><label for="den">Density g/cm³</label><input id="den" type="number" inputmode="decimal" step="any"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Shape</h2>
   <div class="seg" id="shapes"></div>
 </div>
 
 <div class="card">
+  <h2>Size</h2>
   <div class="row" id="dims"></div>
-  <div class="row">
-    <div><label>Length</label><input id="len" type="number" inputmode="decimal" step="any"></div>
-    <div><label>Length unit</label><select id="lu"><option value="1">mm</option><option value="1000" selected>m</option><option value="25.4">in</option><option value="304.8">ft</option></select></div>
+  <div class="row" id="lenrow">
+    <div><label for="len">Length</label><input id="len" type="number" inputmode="decimal" step="any"></div>
+    <div><label for="lu">Length unit</label><select id="lu"><option value="1">mm</option><option value="1000">m</option><option value="25.4">in</option><option value="304.8">ft</option></select></div>
   </div>
   <div class="row">
-    <div><label>Quantity</label><input id="qty" type="number" inputmode="numeric" value="1" min="1"></div>
-    <div><label>Size unit</label><select id="du"><option value="1">mm</option><option value="25.4">in</option></select></div>
+    <div><label for="qty">Quantity</label><input id="qty" type="number" inputmode="numeric" value="1" min="1"></div>
+    <div><label for="du">Size unit</label><select id="du"><option value="1">mm</option><option value="25.4">in</option></select></div>
   </div>
   <div class="row">
-    <div><label>Density g/cm³</label><input id="den" type="number" inputmode="decimal" step="any" value="8.89"></div>
-    <div><label>Price / kg (₹)</label><input id="price" type="number" inputmode="decimal" step="any"></div>
+    <div><label for="price">Price / kg (₹)</label><input id="price" type="number" inputmode="decimal" step="any"></div>
+    <div><label for="gst">GST</label><select id="gst"><option value="0">None</option><option value="18">18%</option></select></div>
   </div>
 </div>
 
 <div class="card res">
-  <div class="sub">Total weight</div>
-  <div class="big" id="tot">0.000 kg</div>
+  <div class="top"><span>Total weight</span><div class="big" id="tot">0.000 kg</div></div>
   <div class="grid">
-    <div><span class="sub">Per piece</span><b id="per">–</b></div>
-    <div><span class="sub">Per metre</span><b id="pm">–</b></div>
-    <div><span class="sub">Total (lb)</span><b id="lb">–</b></div>
-    <div><span class="sub">Total cost</span><b id="cost">–</b></div>
+    <div><span>Per piece</span><b id="per">-</b></div>
+    <div><span id="pml">Per metre</span><b id="pm">-</b></div>
+    <div><span>Total (lb)</span><b id="lb">-</b></div>
+    <div><span id="cl">Total cost</span><b id="cost">-</b></div>
+  </div>
+  <div class="acts">
+    <button type="button" id="b-save" class="p">Save</button>
+    <button type="button" id="b-copy">Copy</button>
+    <button type="button" id="b-wa">WhatsApp</button>
   </div>
 </div>
+
+<div class="card" id="histcard" style="display:none">
+  <h2>Saved calculations</h2>
+  <ul class="hist" id="hist"></ul>
+  <button type="button" class="clr" id="b-clear">Clear all</button>
+</div>
+
 <div class="note">Theoretical weight from nominal density. Actual stock varies with tolerance.</div>
 </main>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
+var ALLOYS=[
+ ["CuCrZr (chromium zirconium copper)",8.89],
+ ["Beryllium copper",8.25],
+ ["Tungsten copper W75",15.5],
+ ["Tungsten copper W70",14.9],
+ ["Aluminium bronze",7.7],
+ ["Pure copper",8.96],
+ ["Custom",0]
+];
+var P=Math.PI;
 var SHAPES={
- round:{n:"Round bar",f:[["d","Diameter"]],a:function(v){return Math.PI/4*v.d*v.d}},
+ round:{n:"Round bar",f:[["d","Diameter"]],a:function(v){return P/4*v.d*v.d}},
  square:{n:"Square bar",f:[["a","Side"]],a:function(v){return v.a*v.a}},
  hex:{n:"Hex bar",f:[["a","Across flats"]],a:function(v){return Math.sqrt(3)/2*v.a*v.a}},
  flat:{n:"Flat / plate",f:[["w","Width"],["t","Thickness"]],a:function(v){return v.w*v.t}},
- pipe:{n:"Pipe / tube",f:[["d","Outer dia."],["t","Wall"]],a:function(v){var i=v.d-2*v.t;return i<0?0:Math.PI/4*(v.d*v.d-i*i)}}
+ pipe:{n:"Pipe / tube",f:[["d","Outer dia."],["t","Wall"]],a:function(v){var i=v.d-2*v.t;return i<0?0:P/4*(v.d*v.d-i*i)}},
+ taper:{n:"Taper / cone",f:[["d1","Big dia."],["d2","Small dia."]],vol:function(v,L){return P/12*L*(v.d1*v.d1+v.d1*v.d2+v.d2*v.d2)}},
+ disc:{n:"Disc / wheel",f:[["od","Outer dia."],["id","Bore dia."],["t","Thickness"]],nolen:true,vol:function(v){var b=Math.min(v.id,v.od);return P/4*(v.od*v.od-b*b)*v.t}}
 };
-var S={shape:"round",vals:{}};
+var S={shape:"round",vals:{},alloy:0,hist:[]};
 var $=function(i){return document.getElementById(i)};
-function load(){try{var s=localStorage.getItem("wti_cucrzr");if(s){var o=JSON.parse(s);if(o&&SHAPES[o.shape])S=o}}catch(e){}}
-function save(){try{localStorage.setItem("wti_cucrzr",JSON.stringify(S))}catch(e){}}
-function buildShapes(){var h=$("shapes");h.innerHTML="";Object.keys(SHAPES).forEach(function(k){var b=document.createElement("button");b.textContent=SHAPES[k].n;b.className=k===S.shape?"on":"";b.onclick=function(){S.shape=k;buildShapes();buildDims();calc()};h.appendChild(b)})}
-function buildDims(){var d=$("dims");d.innerHTML="";SHAPES[S.shape].f.forEach(function(f){var w=document.createElement("div");w.innerHTML='<label>'+f[1]+'</label><input type="number" inputmode="decimal" step="any">';var i=w.querySelector("input");i.value=S.vals[f[0]]||"";i.oninput=function(){S.vals[f[0]]=i.value;calc()};d.appendChild(w)})}
 function num(x){var n=parseFloat(x);return isNaN(n)?0:n}
-function fmt(x,u){return x?x.toLocaleString("en-IN",{minimumFractionDigits:3,maximumFractionDigits:3})+(u||""):"–"}
+function f3(x){return x.toLocaleString("en-IN",{minimumFractionDigits:3,maximumFractionDigits:3})}
+function fmt(x,u){return x?f3(x)+(u||""):"-"}
+function money(x){return "₹ "+Math.round(x).toLocaleString("en-IN")}
+function toast(t){var e=$("toast");e.textContent=t;e.className="toast on";clearTimeout(toast.h);toast.h=setTimeout(function(){e.className="toast"},1800)}
+function load(){try{var s=localStorage.getItem("wti_calc2");if(s){var o=JSON.parse(s);if(o&&SHAPES[o.shape]){S=o;if(!S.hist)S.hist=[];if(!S.vals)S.vals={}}}}catch(e){}}
+function save(){try{localStorage.setItem("wti_calc2",JSON.stringify(S))}catch(e){}}
+function buildAlloys(){var h="";ALLOYS.forEach(function(a,i){h+='<option value="'+i+'">'+a[0]+'</option>'});$("alloy").innerHTML=h;$("alloy").value=S.alloy}
+function buildShapes(){var h=$("shapes");h.innerHTML="";Object.keys(SHAPES).forEach(function(k){var b=document.createElement("button");b.type="button";b.textContent=SHAPES[k].n;b.className=k===S.shape?"on":"";b.onclick=function(){S.shape=k;buildShapes();buildDims();calc()};h.appendChild(b)})}
+function buildDims(){var d=$("dims");d.innerHTML="";var sh=SHAPES[S.shape];sh.f.forEach(function(f){var w=document.createElement("div");w.innerHTML='<label>'+f[1]+'</label><input type="number" inputmode="decimal" step="any">';var i=w.querySelector("input");i.value=S.vals[f[0]]||"";i.oninput=function(){S.vals[f[0]]=i.value;calc()};d.appendChild(w)});$("lenrow").style.display=sh.nolen?"none":"flex"}
+function compute(){
+ var sh=SHAPES[S.shape],du=num($("du").value),lu=num($("lu").value),v={};
+ sh.f.forEach(function(f){v[f[0]]=num(S.vals[f[0]])*du});
+ var dens=num($("den").value),q=Math.max(1,Math.round(num($("qty").value))||1),L=num($("len").value)*lu;
+ var vol,pm=0;
+ if(sh.vol)vol=sh.vol(v,L);else{var a=sh.a(v);vol=a*L;pm=a*1000*dens/1e6}
+ var per=vol*dens/1e6,tot=per*q,p=num($("price").value),g=num($("gst").value);
+ var base=p&&tot?tot*p:0,cost=base*(1+g/100);
+ return {sh:sh,q:q,per:per,tot:tot,pm:pm,cost:cost,base:base,g:g,p:p,dens:dens,L:L,v:v,du:du}
+}
+function sizeText(){
+ var sh=SHAPES[S.shape],u=num($("du").value)===25.4?" in":" mm",t=[];
+ sh.f.forEach(function(f){if(S.vals[f[0]])t.push(f[1]+" "+S.vals[f[0]]+u)});
+ if(!sh.nolen&&$("len").value)t.push("Length "+$("len").value+" "+$("lu").options[$("lu").selectedIndex].text);
+ return t.join(", ")
+}
 function calc(){
- var dens=num($("den").value),du=num($("du").value),lu=num($("lu").value),v={};
- SHAPES[S.shape].f.forEach(function(f){v[f[0]]=num(S.vals[f[0]])*du});
- var area=SHAPES[S.shape].a(v);
- var L=num($("len").value)*lu,q=Math.max(1,num($("qty").value)||1);
- var pm=area*1000*dens/1e6,per=area*L*dens/1e6,tot=per*q;
- $("tot").textContent=tot?tot.toLocaleString("en-IN",{minimumFractionDigits:3,maximumFractionDigits:3})+" kg":"0.000 kg";
- $("per").textContent=fmt(per," kg");$("pm").textContent=fmt(pm," kg");$("lb").textContent=fmt(tot*2.20462," lb");
- var p=num($("price").value);
- $("cost").textContent=(p&&tot)?"₹ "+(tot*p).toLocaleString("en-IN",{maximumFractionDigits:0}):"–";
- S.len=$("len").value;S.lu=$("lu").value;S.du=$("du").value;S.qty=$("qty").value;S.price=$("price").value;S.den=$("den").value;save();
+ var c=compute();
+ $("tot").textContent=c.tot?f3(c.tot)+" kg":"0.000 kg";
+ $("per").textContent=fmt(c.per," kg");
+ $("pml").textContent="Per metre";$("pm").textContent=c.sh.vol?"n/a":fmt(c.pm," kg");
+ $("lb").textContent=fmt(c.tot*2.20462," lb");
+ $("cl").textContent=c.g?"Total + GST "+c.g+"%":"Total cost";
+ $("cost").textContent=c.cost?money(c.cost):"-";
+ S.len=$("len").value;S.lu=$("lu").value;S.du=$("du").value;S.qty=$("qty").value;S.price=$("price").value;S.den=$("den").value;S.gst=$("gst").value;S.alloy=$("alloy").value;save();
+}
+function summary(){
+ var c=compute(),a=ALLOYS[num($("alloy").value)][0];
+ var l=["WELD TECH INDIA",a+" - "+c.sh.n,sizeText(),"Qty: "+c.q+" pcs","Density: "+c.dens+" g/cm³","Weight per piece: "+f3(c.per)+" kg","Total weight: "+f3(c.tot)+" kg"];
+ if(c.cost)l.push("Rate: "+money(c.p)+"/kg"+(c.g?" + GST "+c.g+"%":""),"Total: "+money(c.cost));
+ return l.join("\n")
+}
+function renderHist(){
+ var ul=$("hist");ul.innerHTML="";$("histcard").style.display=S.hist.length?"block":"none";
+ S.hist.forEach(function(h,i){
+  var li=document.createElement("li");
+  var t=document.createElement("div");t.className="t";t.innerHTML="<b></b><small></small>";
+  t.querySelector("b").textContent=h.w+" kg total";
+  t.querySelector("small").textContent=h.a+" - "+h.s+" - "+h.z;
+  t.onclick=function(){restore(h)};
+  var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Delete");
+  x.onclick=function(){S.hist.splice(i,1);save();renderHist()};
+  li.appendChild(t);li.appendChild(x);ul.appendChild(li)})
+}
+function restore(h){var o=h.st;S.shape=o.shape;S.vals=JSON.parse(JSON.stringify(o.vals));["len","lu","du","qty","price","den","gst","alloy"].forEach(function(k){$(k).value=o[k]});buildShapes();buildDims();calc();window.scrollTo(0,0);toast("Loaded")}
+function saveCalc(){
+ var c=compute();if(!c.tot){toast("Enter a size first");return}
+ var st={shape:S.shape,vals:JSON.parse(JSON.stringify(S.vals))};["len","lu","du","qty","price","den","gst","alloy"].forEach(function(k){st[k]=$(k).value});
+ S.hist.unshift({w:f3(c.tot),a:ALLOYS[num($("alloy").value)][0].split(" (")[0],s:c.sh.n,z:sizeText(),st:st});
+ S.hist=S.hist.slice(0,20);save();renderHist();toast("Saved")
+}
+function copyTxt(t){
+ if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t)}
+ return new Promise(function(ok,no){try{var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);ok()}catch(e){no(e)}})
 }
 load();
-$("len").value=S.len||"";$("lu").value=S.lu||"1000";$("du").value=S.du||"1";$("qty").value=S.qty||1;$("price").value=S.price||"";$("den").value=S.den||"8.89";
-["den","len","lu","du","qty","price"].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});
-buildShapes();buildDims();calc();
+buildAlloys();
+$("len").value=S.len||"";$("lu").value=S.lu||"1000";$("du").value=S.du||"1";$("qty").value=S.qty||1;$("price").value=S.price||"";$("gst").value=S.gst||"0";
+$("den").value=S.den||ALLOYS[num(S.alloy)][1];
+$("alloy").onchange=function(){var d=ALLOYS[num(this.value)][1];if(d)$("den").value=d;calc()};
+["den","len","lu","du","qty","price","gst"].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});
+$("b-save").onclick=saveCalc;
+$("b-copy").onclick=function(){if(!compute().tot){toast("Enter a size first");return}copyTxt(summary()).then(function(){toast("Copied")},function(){toast("Copy not available")})};
+$("b-wa").onclick=function(){if(!compute().tot){toast("Enter a size first");return}window.open("https://wa.me/?text="+encodeURIComponent(summary()),"_blank")};
+$("b-clear").onclick=function(){S.hist=[];save();renderHist()};
+buildShapes();buildDims();calc();renderHist();
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
